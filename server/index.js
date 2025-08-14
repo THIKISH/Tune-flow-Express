@@ -16,6 +16,14 @@ app.use(express.json());
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/tune-flow', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
+})
+.then(() => {
+  console.log('✅ MongoDB connected successfully');
+})
+.catch((err) => {
+  console.error('❌ MongoDB connection error:', err.message);
+  console.log('💡 Please make sure MongoDB is running or install MongoDB');
+  console.log('💡 You can download MongoDB from: https://www.mongodb.com/try/download/community');
 });
 
 // User Schema
